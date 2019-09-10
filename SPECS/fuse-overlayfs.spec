@@ -1,11 +1,10 @@
 %global git0 https://github.com/containers/%{name}
-%global commit0 d76078982e950bc962d5e4c1d64244309f61f908
+%global commit0 6d269aa28e3fe78c117fecb5e2cb8e1e231fcb10
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 Name: fuse-overlayfs
 Version: 0.3
-#Release: 2% {?dist}
-Release: 4.dev.git%{shortcommit0}%{?dist}
+Release: 5%{?dist}
 Summary: FUSE overlay+shiftfs implementation for rootless containers
 License: GPLv3+
 URL: %{git0}
@@ -58,6 +57,10 @@ make DESTDIR=%{buildroot} install install-man
 %{_mandir}/man1/%{name}.1.gz
 
 %changelog
+* Mon Aug 19 2019 Jindrich Novy <jnovy@redhat.com> - 0.3-5
+- revert fuse-overlayfs to commit 6d269aa
+- Resolves: #1720707
+
 * Wed Feb 20 2019 Frantisek Kluknavsky <fkluknav@redhat.com> - 0.3-4.dev.gitd760789
 - rebase
 
