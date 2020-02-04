@@ -1,9 +1,9 @@
 %global git0 https://github.com/containers/%{name}
-%global commit0 1ff7c64d2fc682abf2ef345f0b2770e997d89934
+%global commit0 8c59873b00b3e8ee98be998fec8dbce4cfe984cc
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 Name: fuse-overlayfs
-Version: 0.4.1
+Version: 0.7.2
 Release: 1%{?dist}
 Summary: FUSE overlay+shiftfs implementation for rootless containers
 License: GPLv3+
@@ -56,6 +56,15 @@ make DESTDIR=%{buildroot} install install-man
 %{_mandir}/man1/%{name}.1.gz
 
 %changelog
+* Fri Nov 29 2019 Jindrich Novy <jnovy@redhat.com> - 0.7.2-1
+- update to 0.7.2
+- Related: RHELPLAN-25138
+
+* Mon Nov 18 2019 Jindrich Novy <jnovy@redhat.com> - 0.7-1
+- update to 0.7
+- apply patch to fix build on RHEL-8
+- Related: RHELPLAN-25138
+
 * Sat Jun 15 2019 Lokesh Mandvekar <lsm5@redhat.com> - 0.4.1-1
 - Resolves: #1720654 - rebase to v0.4.1
 
