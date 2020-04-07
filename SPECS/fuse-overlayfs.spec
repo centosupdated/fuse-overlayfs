@@ -4,12 +4,18 @@
 
 Name: fuse-overlayfs
 Version: 0.7.2
-Release: 1%{?dist}
+Release: 5%{?dist}
 Summary: FUSE overlay+shiftfs implementation for rootless containers
 License: GPLv3+
 URL: %{git0}
 ExclusiveArch: aarch64 %{arm} ppc64le s390x x86_64
 Source0: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
+# related bug: https://bugzilla.redhat.com/show_bug.cgi?id=1802907
+# backported:  https://patch-diff.githubusercontent.com/raw/containers/fuse-overlayfs/pull/184.patch
+Patch0: fuse-overlayfs-1803495.patch
+# related bug: https://bugzilla.redhat.com/show_bug.cgi?id=1804849
+# patch:  https://bugzilla.redhat.com/attachment.cgi?id=1666385
+Patch1: fuse-overlayfs-1804849.patch
 BuildRequires: autoconf
 BuildRequires: automake
 BuildRequires: fuse3-devel
@@ -56,6 +62,22 @@ make DESTDIR=%{buildroot} install install-man
 %{_mandir}/man1/%{name}.1.gz
 
 %changelog
+* Thu Mar 26 2020 Jindrich Novy <jnovy@redhat.com> - 0.7.2-5
+- be sure to work properly also with older rhel8 kernels, thanks to Giuseppe Scrivano
+- Resolves: #1803495
+
+* Tue Mar 24 2020 Jindrich Novy <jnovy@redhat.com> - 0.7.2-4
+- latest iteration of segfault fix patch, thanks to Giuseppe Scrivano
+- Resolves: #1803495
+
+* Thu Feb 20 2020 Jindrich Novy <jnovy@redhat.com> - 0.7.2-3
+- fix "fuse-overlayfs segfault"
+- Resolves: #1805016
+
+* Mon Feb 17 2020 Jindrich Novy <jnovy@redhat.com> - 0.7.2-2
+- fix "useradd and groupadd fail under rootless Buildah and podman"
+- Resolves: #1803495
+
 * Fri Nov 29 2019 Jindrich Novy <jnovy@redhat.com> - 0.7.2-1
 - update to 0.7.2
 - Related: RHELPLAN-25138
