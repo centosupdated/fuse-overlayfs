@@ -12,7 +12,7 @@ ExclusiveArch: aarch64 %{arm} ppc64le s390x x86_64
 Source0: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 # related bug: https://bugzilla.redhat.com/show_bug.cgi?id=1802907
 # backported:  https://patch-diff.githubusercontent.com/raw/containers/fuse-overlayfs/pull/184.patch
-Patch0: fuse-overlayfs-1803495.patch
+Patch0: fuse-overlayfs-1803496.patch
 # related bug: https://bugzilla.redhat.com/show_bug.cgi?id=1804849
 # patch:  https://bugzilla.redhat.com/attachment.cgi?id=1666385
 Patch1: fuse-overlayfs-1804849.patch
@@ -62,30 +62,35 @@ make DESTDIR=%{buildroot} install install-man
 %{_mandir}/man1/%{name}.1.gz
 
 %changelog
-* Thu Mar 26 2020 Jindrich Novy <jnovy@redhat.com> - 0.7.2-5
-- be sure to work properly also with older rhel8 kernels, thanks to Giuseppe Scrivano
-- Resolves: #1803495
-
-* Tue Mar 24 2020 Jindrich Novy <jnovy@redhat.com> - 0.7.2-4
+* Thu Mar 19 2020 Jindrich Novy <jnovy@redhat.com> - 0.7.2-5
 - latest iteration of segfault fix patch, thanks to Giuseppe Scrivano
-- Resolves: #1803495
+- Resolves: #1805017
+
+* Fri Mar 06 2020 Jindrich Novy <jnovy@redhat.com> - 0.7.2-4
+- replace "fuse-overlayfs segfault" patch with improved one
+  due to application to a different context
+- Resolves: #1805017
 
 * Thu Feb 20 2020 Jindrich Novy <jnovy@redhat.com> - 0.7.2-3
 - fix "fuse-overlayfs segfault"
-- Resolves: #1805016
+- Resolves: #1805017
 
 * Mon Feb 17 2020 Jindrich Novy <jnovy@redhat.com> - 0.7.2-2
 - fix "useradd and groupadd fail under rootless Buildah and podman"
-- Resolves: #1803495
+- Resolves: #1803496
 
 * Fri Nov 29 2019 Jindrich Novy <jnovy@redhat.com> - 0.7.2-1
 - update to 0.7.2
-- Related: RHELPLAN-25138
+- Related: RHELPLAN-25139
+
+* Fri Nov 29 2019 Jindrich Novy <jnovy@redhat.com> - 0.7.1-1
+- update to 0.7.1
+- Related: RHELPLAN-25139
 
 * Mon Nov 18 2019 Jindrich Novy <jnovy@redhat.com> - 0.7-1
 - update to 0.7
 - apply patch to fix build on RHEL-8
-- Related: RHELPLAN-25138
+- Related: RHELPLAN-25139
 
 * Sat Jun 15 2019 Lokesh Mandvekar <lsm5@redhat.com> - 0.4.1-1
 - Resolves: #1720654 - rebase to v0.4.1
