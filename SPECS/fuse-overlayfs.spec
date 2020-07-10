@@ -1,7 +1,7 @@
 %global git0 https://github.com/containers/%{name}
 
 Name: fuse-overlayfs
-Version: 1.0.0
+Version: 1.1.1
 Release: 1%{?dist}
 Summary: FUSE overlay+shiftfs implementation for rootless containers
 License: GPLv3+
@@ -53,6 +53,14 @@ make DESTDIR=%{buildroot} install install-man
 %{_mandir}/man1/%{name}.1.gz
 
 %changelog
+* Mon Jun 22 2020 Jindrich Novy <jnovy@redhat.com> - 1.1.1-1
+- update to https://github.com/containers/fuse-overlayfs/releases/tag/v1.1.1
+- Related: #1821193
+
+* Thu Jun 18 2020 Jindrich Novy <jnovy@redhat.com> - 1.1.0-1
+- update to https://github.com/containers/fuse-overlayfs/releases/tag/v1.1.0
+- Related: #1821193
+
 * Tue May 12 2020 Jindrich Novy <jnovy@redhat.com> - 1.0.0-1
 - synchronize containter-tools 8.3.0 with 8.2.1
 - Related: #1821193
