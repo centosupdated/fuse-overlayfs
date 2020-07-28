@@ -57,9 +57,8 @@ make DESTDIR=%{buildroot} install install-man
 %{_mandir}/man1/%{name}.1.gz
 
 %changelog
-* Mon Aug 19 2019 Jindrich Novy <jnovy@redhat.com> - 0.3-5
-- revert fuse-overlayfs to commit 6d269aa
-- Resolves: #1720707
+* Fri Jun 21 2019 Lokesh Mandvekar <lsm5@redhat.com> - 0.3-5
+- Resolves: #1700877 - revert fuse-overlayfs to commit 6d269aa
 
 * Wed Feb 20 2019 Frantisek Kluknavsky <fkluknav@redhat.com> - 0.3-4.dev.gitd760789
 - rebase
