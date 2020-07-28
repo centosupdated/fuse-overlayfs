@@ -1,15 +1,13 @@
 %global git0 https://github.com/containers/%{name}
-%global commit0 8c59873b00b3e8ee98be998fec8dbce4cfe984cc
-%global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 Name: fuse-overlayfs
-Version: 0.7.2
+Version: 1.1.1
 Release: 1%{?dist}
 Summary: FUSE overlay+shiftfs implementation for rootless containers
 License: GPLv3+
 URL: %{git0}
 ExclusiveArch: aarch64 %{arm} ppc64le s390x x86_64
-Source0: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
+Source0: %{git0}/archive/v%{version}.tar.gz
 BuildRequires: autoconf
 BuildRequires: automake
 BuildRequires: fuse3-devel
@@ -17,7 +15,6 @@ BuildRequires: gcc
 BuildRequires: git
 BuildRequires: go-md2man
 BuildRequires: make
-Provides: bundled(gnulib) = cb634d40c7b9bbf33fa5198d2e27fdab4c0bf143
 
 %description
 %{summary}.
@@ -34,7 +31,7 @@ building other packages which use import path with
 %{import_path} prefix.
 
 %prep
-%autosetup -Sgit -n %{name}-%{commit0}
+%autosetup -Sgit
 
 %build
 ./autogen.sh
@@ -56,6 +53,39 @@ make DESTDIR=%{buildroot} install install-man
 %{_mandir}/man1/%{name}.1.gz
 
 %changelog
+* Mon Jun 22 2020 Jindrich Novy <jnovy@redhat.com> - 1.1.1-1
+- update to https://github.com/containers/fuse-overlayfs/releases/tag/v1.1.1
+- Related: #1821193
+
+* Thu Jun 18 2020 Jindrich Novy <jnovy@redhat.com> - 1.1.0-1
+- update to https://github.com/containers/fuse-overlayfs/releases/tag/v1.1.0
+- Related: #1821193
+
+* Tue May 12 2020 Jindrich Novy <jnovy@redhat.com> - 1.0.0-1
+- synchronize containter-tools 8.3.0 with 8.2.1
+- Related: #1821193
+
+* Tue Apr 07 2020 Jindrich Novy <jnovy@redhat.com> - 0.7.8-1
+- update to https://github.com/containers/fuse-overlayfs/releases/tag/v0.7.8
+- Related: #1821193
+
+* Thu Mar 19 2020 Jindrich Novy <jnovy@redhat.com> - 0.7.2-5
+- latest iteration of segfault fix patch, thanks to Giuseppe Scrivano
+- Resolves: #1805017
+
+* Fri Mar 06 2020 Jindrich Novy <jnovy@redhat.com> - 0.7.2-4
+- replace "fuse-overlayfs segfault" patch with improved one
+  due to application to a different context
+- Resolves: #1805017
+
+* Thu Feb 20 2020 Jindrich Novy <jnovy@redhat.com> - 0.7.2-3
+- fix "fuse-overlayfs segfault"
+- Resolves: #1805017
+
+* Mon Feb 17 2020 Jindrich Novy <jnovy@redhat.com> - 0.7.2-2
+- fix "useradd and groupadd fail under rootless Buildah and podman"
+- Resolves: #1803496
+
 * Fri Nov 29 2019 Jindrich Novy <jnovy@redhat.com> - 0.7.2-1
 - update to 0.7.2
 - Related: RHELPLAN-25139
