@@ -1,21 +1,15 @@
 %global git0 https://github.com/containers/%{name}
-%global commit0 8c59873b00b3e8ee98be998fec8dbce4cfe984cc
+%global commit0 f55aa8ef5606c69bedf6512c06eff800ba831eea
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 Name: fuse-overlayfs
-Version: 0.7.2
-Release: 5%{?dist}
+Version: 0.7.8
+Release: 1%{?dist}
 Summary: FUSE overlay+shiftfs implementation for rootless containers
 License: GPLv3+
 URL: %{git0}
 ExclusiveArch: aarch64 %{arm} ppc64le s390x x86_64
 Source0: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
-# related bug: https://bugzilla.redhat.com/show_bug.cgi?id=1802907
-# backported:  https://patch-diff.githubusercontent.com/raw/containers/fuse-overlayfs/pull/184.patch
-Patch0: fuse-overlayfs-1803494.patch
-# related bug: https://bugzilla.redhat.com/show_bug.cgi?id=1804849
-# patch:  https://bugzilla.redhat.com/attachment.cgi?id=1666385
-Patch1: fuse-overlayfs-1804849.patch
 BuildRequires: autoconf
 BuildRequires: automake
 BuildRequires: fuse3-devel
@@ -62,6 +56,10 @@ make DESTDIR=%{buildroot} install install-man
 %{_mandir}/man1/%{name}.1.gz
 
 %changelog
+* Tue Apr 07 2020 Jindrich Novy <jnovy@redhat.com> - 0.7.8-1
+- update to https://github.com/containers/fuse-overlayfs/releases/tag/v0.7.8
+- Related: #1821193
+
 * Wed Mar 18 2020 Jindrich Novy <jnovy@redhat.com> - 0.7.2-5
 - latest iteration of segfault fix patch, thanks to Giuseppe Scrivano
 - Resolves: #1805015
