@@ -67,19 +67,19 @@ modprobe fuse > /dev/null 2>&1 || :
 %changelog
 * Thu Nov 26 2020 Jindrich Novy <jnovy@redhat.com> - 1.3.0-1
 - update to https://github.com/containers/fuse-overlayfs/releases/tag/v1.3.0
-- Related: #1888571
+- Related: #1883490
 
 * Mon Nov 09 2020 Jindrich Novy <jnovy@redhat.com> - 1.2.0-3
 - be sure to harden the linked binary
-- Related: #1888571
+- Related: #1883490
 
 * Thu Oct 29 2020 Jindrich Novy <jnovy@redhat.com> - 1.2.0-2
 - ensure fuse module is loaded
-- Related: #1888571
+- Related: #1883490
 
-* Thu Oct 22 2020 Jindrich Novy <jnovy@redhat.com> - 1.2.0-1
-- synchronize with stream-container-tools-rhel8-rhel-8.4.0
-- Related: #1888571
+* Wed Oct 21 2020 Jindrich Novy <jnovy@redhat.com> - 1.2.0-1
+- synchronize with stream-container-tools-rhel8
+- Related: #1883490
 
 * Fri Sep 18 2020 Jindrich Novy <jnovy@redhat.com> - 1.1.2-3
 - fix "error bind mounting /dev from host into mount namespace"
