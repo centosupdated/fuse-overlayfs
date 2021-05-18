@@ -3,13 +3,14 @@
 %{!?_modulesloaddir:%global _modulesloaddir %{_usr}/lib/modules-load.d}
 
 Name: fuse-overlayfs
-Version: 1.3.0
+Version: 1.4.0
 Release: 2%{?dist}
 Summary: FUSE overlay+shiftfs implementation for rootless containers
 License: GPLv3+
 URL: %{git0}
 ExclusiveArch: aarch64 %{arm} ppc64le s390x x86_64
 Source0: %{git0}/archive/v%{version}.tar.gz
+Patch0: fuse-overlayfs-openat2-unsupported.patch
 BuildRequires: autoconf
 BuildRequires: automake
 BuildRequires: fuse3-devel
@@ -65,25 +66,29 @@ modprobe fuse > /dev/null 2>&1 || :
 %{_modulesloaddir}/fuse-overlayfs.conf
 
 %changelog
-* Mon Feb 01 2021 Jindrich Novy <jnovy@redhat.com> - 1.3.0-2
+* Fri Jan 29 2021 Jindrich Novy <jnovy@redhat.com> - 1.4.0-2
 - disable openat2 syscall again - still unsupported in current RHEL8 kernel
-- Resolves: #1921863
+- Related: #1883490
+
+* Sat Jan 23 2021 Jindrich Novy <jnovy@redhat.com> - 1.4.0-1
+- update to https://github.com/containers/fuse-overlayfs/releases/tag/v1.4.0
+- Related: #1883490
 
 * Thu Nov 26 2020 Jindrich Novy <jnovy@redhat.com> - 1.3.0-1
 - update to https://github.com/containers/fuse-overlayfs/releases/tag/v1.3.0
-- Related: #1888571
+- Related: #1883490
 
 * Mon Nov 09 2020 Jindrich Novy <jnovy@redhat.com> - 1.2.0-3
 - be sure to harden the linked binary
-- Related: #1888571
+- Related: #1883490
 
 * Thu Oct 29 2020 Jindrich Novy <jnovy@redhat.com> - 1.2.0-2
 - ensure fuse module is loaded
-- Related: #1888571
+- Related: #1883490
 
-* Thu Oct 22 2020 Jindrich Novy <jnovy@redhat.com> - 1.2.0-1
-- synchronize with stream-container-tools-rhel8-rhel-8.4.0
-- Related: #1888571
+* Wed Oct 21 2020 Jindrich Novy <jnovy@redhat.com> - 1.2.0-1
+- synchronize with stream-container-tools-rhel8
+- Related: #1883490
 
 * Fri Sep 18 2020 Jindrich Novy <jnovy@redhat.com> - 1.1.2-3
 - fix "error bind mounting /dev from host into mount namespace"
