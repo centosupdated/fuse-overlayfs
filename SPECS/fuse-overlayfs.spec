@@ -3,8 +3,8 @@
 %{!?_modulesloaddir:%global _modulesloaddir %{_usr}/lib/modules-load.d}
 
 Name: fuse-overlayfs
-Version: 1.4.0
-Release: 2%{?dist}
+Version: 1.6
+Release: 1%{?dist}
 Summary: FUSE overlay+shiftfs implementation for rootless containers
 License: GPLv3+
 URL: %{git0}
@@ -66,6 +66,14 @@ modprobe fuse > /dev/null 2>&1 || :
 %{_modulesloaddir}/fuse-overlayfs.conf
 
 %changelog
+* Wed Jun 23 2021 Jindrich Novy <jnovy@redhat.com> - 1.6-1
+- update to https://github.com/containers/fuse-overlayfs/releases/tag/v1.6
+- Related: #1934415
+
+* Thu Mar 25 2021 Jindrich Novy <jnovy@redhat.com> - 1.5.0-1
+- update to https://github.com/containers/fuse-overlayfs/releases/tag/v1.5.0
+- Related: #1934415
+
 * Fri Jan 29 2021 Jindrich Novy <jnovy@redhat.com> - 1.4.0-2
 - disable openat2 syscall again - still unsupported in current RHEL8 kernel
 - Related: #1883490
