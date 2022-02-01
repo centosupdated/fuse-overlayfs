@@ -3,7 +3,7 @@
 %{!?_modulesloaddir:%global _modulesloaddir %{_usr}/lib/modules-load.d}
 
 Name: fuse-overlayfs
-Version: 1.7.1
+Version: 1.8
 Release: 1%{?dist}
 Summary: FUSE overlay+shiftfs implementation for rootless containers
 License: GPLv3+
@@ -66,6 +66,10 @@ modprobe fuse > /dev/null 2>&1 || :
 %{_modulesloaddir}/fuse-overlayfs.conf
 
 %changelog
+* Wed Dec 22 2021 Jindrich Novy <jnovy@redhat.com> - 1.8-1
+- update to https://github.com/containers/fuse-overlayfs/releases/tag/v1.8
+- Related: #2021990
+
 * Wed Aug 11 2021 Jindrich Novy <jnovy@redhat.com> - 1.7.1-1
 - update to https://github.com/containers/fuse-overlayfs/releases/tag/v1.7.1
 - Related: #1934415
